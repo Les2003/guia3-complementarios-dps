@@ -1,0 +1,196 @@
+/* Contenedor Principal */
+.main {
+  min-height: 100vh;
+  background: #0f172a; /* Fondo oscuro cinematográfico */
+  color: #f1f5f9;
+  font-family: 'Inter', sans-serif;
+  padding: 2rem;
+}
+
+.main h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fdb913; /* Tono amarillo dorado */
+  border-bottom: 3px solid #fdb913;
+  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Grid de la Galería */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.75rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Tarjeta de Película */
+.movie__card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie__card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  border-color: #fdb913;
+}
+
+.image__wrapper {
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.image__wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.movie__card:hover .image__wrapper img {
+  transform: scale(1.05);
+}
+
+.movie__info {
+  padding: 1rem;
+}
+
+.movie__info h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem 0;
+  color: #f8fafc;
+}
+
+.movie__info span {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+/* --- ESTILOS DEL MODAL --- */
+
+/* Fondo Oscuro Detrás del Modal */
+.modal__overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px); /* Difuminado de fondo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+/* Caja del Modal */
+.modal__content {
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 650px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Animación de Entrada */
+@keyframes scaleUp {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Botón Cerrar (X) */
+.modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 2rem;
+  font-weight: 300;
+  cursor: pointer;
+  transition: color 0.2s;
+  z-index: 10;
+}
+
+.modal__close:hover {
+  color: #fdb913;
+}
+
+/* Contenedor Interno del Modal */
+.modal__body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Responsivo para el Modal (pantallas medianas/grandes) */
+@media (min-width: 600px) {
+  .modal__body {
+    flex-direction: row;
+  }
+  
+  .modal__image {
+    width: 220px;
+    height: 330px;
+    object-fit: cover;
+  }
+}
+
+.modal__image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.modal__info {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.modal__info h2 {
+  font-size: 1.5rem;
+  margin: 0;
+  color: #fff;
+  border-bottom: 2px solid #334155;
+  padding-bottom: 0.5rem;
+}
+
+.modal__year {
+  color: #fdb913;
+  font-weight: 600;
+}
+
+.modal__synopsis {
+  margin-top: 0.75rem;
+  line-height: 1.5;
+  color: #94a3b8;
+}
